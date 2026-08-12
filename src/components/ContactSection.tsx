@@ -1,101 +1,81 @@
+import { motion } from 'framer-motion';
 import { Mail, MapPin, Instagram, Linkedin, Github } from 'lucide-react';
+import { fadeUp, staggerContainer, staggerItem, viewportOnce } from '@/lib/animations';
+
+const socials = [
+  { name: 'Instagram', url: 'https://www.instagram.com/juwitajessicaa/', icon: Instagram, handle: '@juwitajessicaa' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/juwita-jessica-pangestu/', icon: Linkedin, handle: 'Juwita Jessica Pangestu' },
+  { name: 'GitHub', url: 'https://github.com/JuwitaJessicaP', icon: Github, handle: 'JuwitaJessicaP' },
+];
 
 const ContactSection = () => {
-  const socialLinks = [
-    {
-      name: 'Instagram',
-      url: 'https://www.instagram.com/juwitajessicaa/',
-      icon: Instagram,
-      color: 'hover:text-pink-500'
-    },
-    {
-      name: 'LinkedIn',
-      url: 'https://www.linkedin.com/in/juwita-jessica-pangestu/',
-      icon: Linkedin,
-      color: 'hover:text-blue-600'
-    },
-    {
-      name: 'GitHub',
-      url: 'https://github.com/JuwitaJessicaP',
-      icon: Github,
-      color: 'hover:text-gray-800'
-    }
-  ];
-
   return (
-    <section id="contact" className="py-20 bg-gradient-hero">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="font-display text-4xl md:text-5xl font-bold text-foreground mb-6">
-            Let&apos;s <span className="bg-gradient-accent bg-clip-text text-transparent">Connect</span>
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Ready to collaborate or have questions? I&apos;d love to hear from you.
+    <section id="contact" className="py-24 border-t border-border/50 bg-gradient-hero">
+      <div className="max-w-3xl mx-auto px-6 lg:px-8 text-center">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+        >
+          <p className="font-body text-sm uppercase tracking-[0.2em] text-blush mb-4">
+            Let's talk
           </p>
-        </div>
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground leading-snug">
+            Get in touch
+          </h2>
+          <p className="text-foreground/60 text-sm md:text-base leading-relaxed mt-4 max-w-md mx-auto">
+            Whether it's an opportunity, a collaboration, or just to say hi —
+            my inbox is always open.
+          </p>
 
-        {/* Single info card (no form) */}
-        <div className="max-w-3xl mx-auto">
-          <div className="bg-gradient-card p-8 rounded-2xl shadow-soft border border-border/50">
-            <h3 className="font-display text-2xl font-semibold text-foreground mb-6">
-              Get in Touch
-            </h3>
-
-            <div className="space-y-6">
-              {/* Email */}
-              <div className="flex items-center gap-4">
-                <div className="p-3 bg-lavender/10 rounded-lg">
-                  <Mail className="text-lavender" size={24} />
-                </div>
-                <div>
-                  <p className="font-medium text-foreground">Email</p>
-                  <a
-                    href="mailto:jjp13@uw.edu"
-                    className="text-muted-foreground hover:text-lavender transition-colors break-all"
-                  >
-                    jessica.fiona2004@gmail.com
-                  </a>
-                </div>
-              </div>
-
-              {/* Location */}
-              <div className="flex items-center gap-4">
-                <div className="p-3 bg-rose/10 rounded-lg">
-                  <MapPin className="text-rose" size={24} />
-                </div>
-                <div>
-                  <p className="font-medium text-foreground">Location</p>
-                  <p className="text-muted-foreground">Seattle, Washington</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Social Links */}
-            <div className="mt-8 pt-6 border-t border-border">
-              <p className="font-medium text-foreground mb-4">Connect with me:</p>
-              <div className="space-y-3">
-                {socialLinks.map((link) => {
-                  const IconComponent = link.icon;
-                  return (
-                    <div key={link.name} className="flex items-center gap-3">
-                      <IconComponent className={`${link.color} transition-colors`} size={20} />
-                      <a
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-muted-foreground hover:text-lavender transition-colors text-sm break-all"
-                        aria-label={link.name}
-                      >
-                        {link.url}
-                      </a>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
+            <a
+              href="mailto:jessica.fiona2004@gmail.com"
+              className="inline-flex items-center gap-2 px-7 py-3 bg-gradient-accent text-white text-sm font-medium rounded-full shadow-soft hover:shadow-elegant transition-all duration-300 hover:scale-[1.02]"
+            >
+              <Mail size={16} />
+              jessica.fiona2004@gmail.com
+            </a>
+            <span className="inline-flex items-center gap-1.5 text-foreground/50 text-sm">
+              <MapPin size={14} className="text-rose-gold" />
+              Seattle, Washington
+            </span>
           </div>
-        </div>
+        </motion.div>
 
+        <motion.div
+          className="grid sm:grid-cols-3 gap-4 mt-12"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+        >
+          {socials.map((link) => {
+            const Icon = link.icon;
+            return (
+              <motion.a
+                key={link.name}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group p-5 rounded-xl bg-card border border-border/60 hover:border-blush/30 hover:shadow-soft transition-all duration-300"
+                variants={staggerItem}
+                whileHover={{ y: -3 }}
+              >
+                <div className="h-10 w-10 mx-auto rounded-lg bg-blush/10 flex items-center justify-center mb-3 group-hover:bg-blush/15 transition-colors">
+                  <Icon className="text-blush" size={18} />
+                </div>
+                <p className="font-display text-sm font-semibold text-foreground">
+                  {link.name}
+                </p>
+                <p className="text-xs text-foreground/50 mt-0.5 truncate">
+                  {link.handle}
+                </p>
+              </motion.a>
+            );
+          })}
+        </motion.div>
       </div>
     </section>
   );

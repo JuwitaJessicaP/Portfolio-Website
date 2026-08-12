@@ -1,63 +1,58 @@
+import { motion } from 'framer-motion';
 import { Instagram, Linkedin, Github } from 'lucide-react';
+import { fadeUp, viewportOnce } from '@/lib/animations';
 
 const Footer = () => {
-  const socialLinks = [
-    {
-      name: 'Instagram',
-      url: 'https://www.instagram.com/juwitajessicaa/',
-      icon: Instagram
-    },
-    {
-      name: 'LinkedIn', 
-      url: 'https://www.linkedin.com/in/juwita-jessica-pangestu/',
-      icon: Linkedin
-    },
-    {
-      name: 'GitHub',
-      url: 'https://github.com/JuwitaJessicaP',
-      icon: Github
-    }
+  const socials = [
+    { name: 'Instagram', url: 'https://www.instagram.com/juwitajessicaa/', icon: Instagram },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/juwita-jessica-pangestu/', icon: Linkedin },
+    { name: 'GitHub', url: 'https://github.com/JuwitaJessicaP', icon: Github },
   ];
 
   return (
-    <footer className="bg-foreground text-background py-12">
-      <div className="max-w-6xl mx-auto px-6 lg:px-8">
-        <div className="text-center">
-          {/* Name and Tagline */}
-          <h3 className="font-display text-2xl font-bold mb-2">
-            Juwita Jessica Pangestu
-          </h3>
-          <p className="text-background/80 mb-8 max-w-2xl mx-auto">
-            Incoming UW Foster Finance Major passionate about blending analytical excellence with creative innovation.
-          </p>
+    <footer className="w-full bg-foreground text-background">
+      <div className="max-w-5xl mx-auto px-6 lg:px-8 py-12 sm:py-14">
+        <motion.div
+          className="flex flex-col items-center text-center sm:flex-row sm:items-center sm:justify-between sm:text-left gap-6"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewportOnce}
+        >
+          <div>
+            <p className="font-display text-lg font-semibold">
+              Jessica Pangestu
+            </p>
+            <p className="text-background/50 text-sm mt-1">
+              PM Intern @ Whitespace Solutions · Finance & IS @ UW Foster
+            </p>
+          </div>
 
-          {/* Social Links */}
-          <div className="flex justify-center items-center gap-8 mb-8">
-            {socialLinks.map((link) => {
-              const IconComponent = link.icon;
+          <div className="flex items-center gap-5">
+            {socials.map((link) => {
+              const Icon = link.icon;
               return (
-                <a
+                <motion.a
                   key={link.name}
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-background/80 hover:text-background transition-colors duration-300"
+                  className="text-background/50 hover:text-background transition-colors p-2"
+                  whileHover={{ scale: 1.15 }}
+                  transition={{ duration: 0.15 }}
+                  aria-label={link.name}
                 >
-                  <IconComponent size={20} />
-                  <span className="text-sm font-medium hidden sm:inline">
-                    {link.name}
-                  </span>
-                </a>
+                  <Icon size={18} />
+                </motion.a>
               );
             })}
           </div>
+        </motion.div>
 
-          {/* Copyright */}
-          <div className="pt-8 border-t border-background/20">
-            <p className="text-background/60 text-sm">
-              © 2025 Juwita Jessica Pangestu.
-            </p>
-          </div>
+        <div className="mt-8 pt-6 border-t border-background/10 text-center">
+          <p className="text-background/30 text-xs">
+            &copy; {new Date().getFullYear()} Juwita Jessica Pangestu
+          </p>
         </div>
       </div>
     </footer>

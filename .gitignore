@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.*
+*.local
+
+# FTP deployment credentials
+scripts/ftp-config.json
+
+# Deploy manifest (local artifact for incremental deploys)
+.deploy-manifest.json
+
+.claude/
+node_modules
