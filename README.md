@@ -1,70 +1,45 @@
-# <img src="public/logo/logo.png" alt="Logo" width="30" height="30" style="vertical-align: middle;"/> Juwita Jessica Pangestu – Finance Portfolio
+# <img src="public/logo/logo.png" alt="Logo" width="30" height="30" style="vertical-align: middle;"/> Juwita Jessica Pangestu – Personal Portfolio
 
-A modern personal portfolio website for **Juwita Jessica Pangestu**, an incoming **UW Foster School of Business (Finance Major)**.  
-Blending analytical excellence with creative vision, this site showcases her **education, experiences, and passions**.
+My personal portfolio website, live at [juwitajessica.com](https://juwitajessica.com/).
 
----
+I'm a Finance and Information Systems double major at the UW Foster School of Business and currently a Product Manager Intern at Whitespace Solutions. This site is where I share my education, experience, and what I'm working on.
 
-## 🌐 Live Project
-🔗 [Portfolio Website](https://juwitajessica.com/)
+## Tech Stack
 
----
+- [Vite](https://vitejs.dev/) for fast builds and local development
+- [React](https://react.dev/) with [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS](https://tailwindcss.com/) for styling
+- [Framer Motion](https://www.framer.com/motion/) for animations
+- [Lucide](https://lucide.dev/) icons
 
-## 🛠️ Tech Stack
-This project is built with:
+The design system is built around the dusty rose and rose gold tones of my personal logo.
 
-- ⚡ [Vite](https://vitejs.dev/) – lightning-fast build tool  
-- ⚛️ [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) – modern UI framework  
-- 🎨 [Tailwind CSS](https://tailwindcss.com/) – styling with utility-first classes  
-- 🪄 [shadcn/ui](https://ui.shadcn.com/) – accessible UI components  
-- 🔔 [Lucide Icons](https://lucide.dev/) – beautiful, consistent icons  
+## Sections
 
----
+- **Hero** – introduction and headline
+- **About** – background, skills, and interests
+- **Education** – UW Foster, Bellevue College, and earlier schooling
+- **Experience** – product, finance, leadership, and content creation roles
+- **Contact** – email, location, and social links
 
-## 🚀 Getting Started (Local Development)
-
-Clone and run the project locally:
+## Local Development
 
 ```bash
-# Step 1: Clone the repository
 git clone https://github.com/JuwitaJessicaP/Portfolio-Website.git
-
-# Step 2: Navigate into the project folder
 cd Portfolio-Website
-
-# Step 3: Install dependencies
 npm install
-
-# Step 4: Start the development server
 npm run dev
 ```
 
-The site will be available at **http://localhost:5173** (or the port Vite assigns).
+The site runs at http://localhost:8080.
 
----
+## Deployment
 
-## 🌍 Deployment
-The project can be hosted on platforms like:
+The site is hosted on Hostinger. `npm run deploy` builds the project and uploads only changed files over FTP using the script in `scripts/deploy-ftp.js`. FTP credentials live in `scripts/ftp-config.json`, which is not committed.
 
-- [Vercel](https://vercel.com/) – 1-click deploy, custom domains  
-- [Netlify](https://www.netlify.com/) – CI/CD for frontend projects  
-- [Hostinger](https://www.hostinger.com/) – where this project will be deployed  
+## Contact
 
----
-
-## 📂 Project Sections
-- **Hero Section** – name, title, and tagline  
-- **About** – bio, skills, and profile picture  
-- **Education** – academic journey (UW, Bellevue College, etc.)  
-- **Experience** – leadership, finance, and content creation roles  
-- **Contact** – email, location, and social links  
-
----
-
-## 📬 Contact
-- ✉️ Email: [jessica.fiona2004@gmail.com](mailto:jessica.fiona2004@gmail.com)  
-- 💼 LinkedIn: [linkedin.com/in/juwita-jessica-pangestu](https://www.linkedin.com/in/juwita-jessica-pangestu/)  
-- 📸 Instagram: [instagram.com/juwitajessicaa](https://www.instagram.com/juwitajessicaa/)  
-- 🖥️ GitHub: [github.com/JuwitaJessicaP](https://github.com/JuwitaJessicaP)
-
----
+- Email: [jessica.fiona2004@gmail.com](mailto:jessica.fiona2004@gmail.com)
+- LinkedIn: [linkedin.com/in/juwita-jessica-pangestu](https://www.linkedin.com/in/juwita-jessica-pangestu/)
+- Instagram: [instagram.com/juwitajessicaa](https://www.instagram.com/juwitajessicaa/)
+- GitHub: [github.com/JuwitaJessicaP](https://github.com/JuwitaJessicaP)
