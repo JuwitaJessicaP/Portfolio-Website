@@ -13,3 +13,6 @@ scripts/ftp-config.json
 
 .claude/
 node_modules
+
+# Claude working context (local only, not part of the public repo)
+CLAUDE.md
