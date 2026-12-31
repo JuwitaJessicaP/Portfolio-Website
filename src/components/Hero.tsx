@@ -32,7 +32,6 @@ export const Hero = () => (
     </div>
 
     <div className="hero-copy">
-      <Icon id="i-sprig" className="sprig" />
       <p className="hi">Hi, I’m</p>
       <h1>
         Juwita Jessica

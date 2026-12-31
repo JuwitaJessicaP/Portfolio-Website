@@ -47,11 +47,11 @@ em{font-style:italic;color:var(--wine)}
 .top{position:absolute;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:30px clamp(24px,6vw,96px)}
 .links{display:flex;gap:clamp(20px,3vw,44px)}
 .top a{font-family:var(--sans);font-size:17px;color:var(--wine);text-decoration:none;transition:opacity .2s}
-.top a.logo{font-family:var(--hand);font-weight:400;font-size:36px;letter-spacing:.02em;text-transform:none}
+.top a.logo{font-family:var(--hand);font-weight:400;font-size:28px;letter-spacing:.02em;text-transform:none}
 .links a{position:relative;padding-bottom:2px}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:var(--wine);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .links a:hover::after{transform:scaleX(1)}
-.logo{display:flex;align-items:flex-start;font-family:var(--hand);font-size:36px;line-height:1;color:var(--wine);letter-spacing:.02em}
+.logo{display:flex;align-items:flex-start;font-family:var(--hand);font-size:28px;line-height:1;color:var(--wine);letter-spacing:.02em}
 .logo span{display:inline-block}
 .logo span:nth-child(odd){transform:translateY(-5px) rotate(-6deg)}
 .logo span:nth-child(even){transform:translateY(6px) rotate(5deg)}
@@ -99,8 +99,8 @@ em{font-style:italic;color:var(--wine)}
   .top{padding:22px 20px}
   .links{gap:16px}.top a{font-size:14px}
   .links a:last-child{display:none}
-  .top a.logo{font-size:28px}
-  .logo{font-size:28px}
+  .top a.logo{font-size:24px}
+  .logo{font-size:24px}
   .hero{padding:110px 22px 230px;align-items:flex-start}
   .hero-copy{max-width:none;padding-top:24px}
   .cluster{width:100%;top:auto;height:300px}
@@ -411,3 +411,18 @@ em{font-style:italic;color:var(--wine)}
   /* the tile job titles were 10.5px on phones; 12px is the readable floor */
   .tile-role{font-size:12px}
 }
+
+/* ---------- Headings: Fraunces, classic cut (chosen by Jessica, Sep 2026) ----------
+   Replaces the original Libre Caslon Text. */
+:root{--serif:"Fraunces","Libre Caslon Text",Georgia,"Times New Roman",serif}
+.hero h1{font-weight:500;letter-spacing:-.02em}
+.h2,.about-page h3,.cover h2,.case-title{font-weight:450}
+
+/* ---------- Name: Poppins SemiBold (free stand-in for Garet) ----------
+   Only the hero name and the diary cover. */
+.hero h1,.cover h2{font-family:"Poppins","DM Sans",system-ui,sans-serif;font-weight:600;letter-spacing:-.025em;font-variation-settings:normal}
+.hero h1{font-size:clamp(40px,5.4vw,88px);line-height:1.02}
+.hero h1 em,.cover h2 em{font-style:normal}
+
+/* No rule under the "01 Work experience / 02 Leadership / 03 Projects" labels. */
+.label{border-bottom:0;padding-bottom:0}
