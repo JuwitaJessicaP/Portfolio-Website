@@ -457,3 +457,9 @@ em{font-style:normal}
 .tag{font-weight:400}
 /* Hero tagline: Poppins, a little smaller than the other medium headings. */
 .hero .tag{font-size:clamp(16px,1.4vw,21px);line-height:1.45}
+
+/* Hero flowers react to the cursor: only the painted petals catch the
+   pointer (not the empty square around each flower), and the text column
+   stays on top so nothing blocks clicks on the copy or button. */
+.cluster .f svg{transform-origin:50% 50%;pointer-events:none}
+.cluster .f svg use{pointer-events:visiblePainted;cursor:pointer}

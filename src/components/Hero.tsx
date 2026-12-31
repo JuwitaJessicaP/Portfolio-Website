@@ -1,4 +1,6 @@
+import { useEffect, useRef } from "react";
 import { Flower, Icon, Wordmark } from "./Icons";
+import { prefersReducedMotion } from "@/lib/motion";
 
 export const Header = () => (
   <header className="top">
@@ -13,21 +15,55 @@ export const Header = () => (
   </header>
 );
 
-const CLUSTER: { cls: string; id: "fA" | "fB" }[] = [
-  { cls: "f1", id: "fA" },
-  { cls: "f2", id: "fB" },
-  { cls: "f3", id: "fA" },
-  { cls: "f4", id: "fB" },
-  { cls: "f5", id: "fA" },
+/** `delay` matches each flower's slide-in (bloom) delay in diary.css. */
+const CLUSTER: { cls: string; id: "fA" | "fB"; delay: number; dir: 1 | -1 }[] = [
+  { cls: "f1", id: "fA", delay: 100, dir: 1 },
+  { cls: "f2", id: "fB", delay: 300, dir: -1 },
+  { cls: "f3", id: "fA", delay: 500, dir: 1 },
+  { cls: "f4", id: "fB", delay: 600, dir: -1 },
+  { cls: "f5", id: "fA", delay: 700, dir: 1 },
 ];
+
+const SETTLE = "cubic-bezier(.2,.75,.25,1.08)"; // quick start, soft overshoot, settle
+
+/**
+ * A hero flower that spins once by itself right after it slides in, then
+ * rests; touching it (mouse hover or a tap) spins it again. Uses the Web
+ * Animations API on the inner <svg> so it doesn't fight the CSS slide-in on
+ * the wrapper. Skipped entirely for reduced-motion users.
+ */
+const SpinFlower = ({ cls, id, delay, dir }: (typeof CLUSTER)[number]) => {
+  const ref = useRef<HTMLDivElement>(null);
+
+  const spin = (opts: { duration: number; delay?: number }) => {
+    const svg = ref.current?.querySelector("svg");
+    if (!svg || prefersReducedMotion()) return;
+    if (svg.getAnimations().some((a) => a.playState === "running")) return;
+    svg.animate([{ transform: "rotate(0deg)" }, { transform: `rotate(${dir * 360}deg)` }], {
+      duration: opts.duration,
+      delay: opts.delay ?? 0,
+      easing: SETTLE,
+    });
+  };
+
+  // Intro: spin once after the slide-in finishes.
+  useEffect(() => {
+    spin({ duration: 1800, delay: delay + 900 });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  return (
+    <div ref={ref} className={`f ${cls}`} onPointerEnter={() => spin({ duration: 1200 })}>
+      <Flower id={id} />
+    </div>
+  );
+};
 
 export const Hero = () => (
   <section id="home" className="hero">
     <div className="cluster" aria-hidden="true">
-      {CLUSTER.map(({ cls, id }) => (
-        <div key={cls} className={`f ${cls}`}>
-          <Flower id={id} />
-        </div>
+      {CLUSTER.map((f) => (
+        <SpinFlower key={f.cls} {...f} />
       ))}
     </div>
 
