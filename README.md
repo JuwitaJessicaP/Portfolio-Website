@@ -1,45 +1,32 @@
-# <img src="public/logo/logo.png" alt="Logo" width="30" height="30" style="vertical-align: middle;"/> Juwita Jessica Pangestu – Personal Portfolio
+<div align="center">
 
-My personal portfolio website, live at [juwitajessica.com](https://juwitajessica.com/).
+<img src="site/icons/icon-192.png" width="96" alt="Handwritten J logo">
 
-I'm a Finance and Information Systems double major at the UW Foster School of Business and currently a Product Manager Intern at Whitespace Solutions. This site is where I share my education, experience, and what I'm working on.
+# Juwita Jessica Pangestu
 
-## Tech Stack
+**Finance, strategy and AI, shaped with creativity.**
 
-- [Vite](https://vitejs.dev/) for fast builds and local development
-- [React](https://react.dev/) with [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS](https://tailwindcss.com/) for styling
-- [Framer Motion](https://www.framer.com/motion/) for animations
-- [Lucide](https://lucide.dev/) icons
+My personal website: [juwitajessica.com](https://juwitajessica.com/)
 
-The design system is built around the dusty rose and rose gold tones of my personal logo.
+<img src="site/share-v2.jpg" width="720" alt="Jessica's name, studies and photo on a brick background">
 
-## Sections
+</div>
 
-- **Hero** – introduction and headline
-- **About** – background, skills, and interests
-- **Education** – UW Foster, Bellevue College, and earlier schooling
-- **Experience** – product, finance, leadership, and content creation roles
-- **Contact** – email, location, and social links
+## What's inside
 
-## Local Development
+One page with my story, experience, projects and contact details. It's plain HTML, CSS and a little JavaScript, with no framework.
+
+| Path | What it is |
+|---|---|
+| `site/` | The finished website |
+| `site/style.css` | Colors, type and layout |
+| `site/main.js` | Motion and the rows that open |
+| `tools/build.py` | All the wording. It writes the page, sitemap and `llms.txt` |
+| `tools/share.cjs` | Draws the link preview picture (needs Playwright) |
+
+## Run it
 
 ```bash
-git clone https://github.com/JuwitaJessicaP/Portfolio-Website.git
-cd Portfolio-Website
-npm install
-npm run dev
+python3 tools/build.py   # after changing the words
+python3 tools/serve.py   # preview at http://127.0.0.1:4450
 ```
-
-The site runs at http://localhost:8080.
-
-## Deployment
-
-The site is hosted on Hostinger. `npm run deploy` builds the project and uploads only changed files over FTP using the script in `scripts/deploy-ftp.js`. FTP credentials live in `scripts/ftp-config.json`, which is not committed.
-
-## Contact
-
-- Email: [jessica.fiona2004@gmail.com](mailto:jessica.fiona2004@gmail.com)
-- LinkedIn: [linkedin.com/in/juwita-jessica-pangestu](https://www.linkedin.com/in/juwita-jessica-pangestu/)
-- Instagram: [instagram.com/juwitajessicaa](https://www.instagram.com/juwitajessicaa/)
-- GitHub: [github.com/JuwitaJessicaP](https://github.com/JuwitaJessicaP)
