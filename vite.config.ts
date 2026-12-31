@@ -9,6 +9,10 @@ export default defineConfig({
     port: 8080,
   },
   plugins: [react()],
+  ssr: {
+    // CommonJS-only package: bundle it into the prerender build so Node can load it.
+    noExternal: ["react-helmet-async"],
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
