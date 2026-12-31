@@ -431,3 +431,29 @@ em{font-style:italic;color:var(--wine)}
    Poppins SemiBold, matching the name. */
 .about > .h2,.xp > .h2{font-family:"Poppins","DM Sans",system-ui,sans-serif;font-weight:600;letter-spacing:-.025em;font-size:clamp(32px,4vw,56px);line-height:1.1}
 .about > .h2 em,.xp > .h2 em{font-style:normal}
+
+/* ---------- All text in Poppins (chosen by Jessica, Sep 2026) ----------
+   Everything except the "jessica" wordmark and the little handwritten notes
+   uses Poppins, with weight doing the hierarchy instead of font changes.
+   Previous titles-only version: tag checkpoint/titles-only-poppins. */
+:root{
+  --sans:"Poppins","DM Sans",system-ui,-apple-system,sans-serif;
+  --serif:"Poppins","DM Sans",system-ui,sans-serif;
+}
+body{font-weight:400}
+em{font-style:normal}
+/* 600: name + section titles (all of them, incl. "Get in touch") */
+.hero h1,.cover h2,.h2{font-weight:600;letter-spacing:-.025em}
+.h2{font-size:clamp(32px,4vw,56px);line-height:1.1}
+/* 500: second-level headings and highlights */
+.about-page h3,.p-head,.study-title,.what h3,.proj h3,.case-title,.cc h4,.tag,.m-big,.m-huge,.m-mid,.m-title,.label span{font-weight:500;letter-spacing:-.015em}
+.tag{font-size:clamp(18px,1.6vw,24px);line-height:1.4}
+.case-title{font-size:clamp(28px,3.6vw,46px)}
+.label span,.folio,.book-ctrl .count{font-style:normal}
+.label span{font-size:18px}
+/* Poppins is larger than DM Sans at the same size; ease body copy down a touch */
+.about-page p,.what p,.proj p,.case-sub,.cc p,.cc li,.sub,.lede2{letter-spacing:0;font-size-adjust:.5}
+.sub{max-width:46ch;text-wrap:balance}
+.tag{font-weight:400}
+/* Hero tagline: Poppins, a little smaller than the other medium headings. */
+.hero .tag{font-size:clamp(16px,1.4vw,21px);line-height:1.45}

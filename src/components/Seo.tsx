@@ -7,7 +7,7 @@ const DESCRIPTION =
   "Juwita Jessica Pangestu is a Finance & Information Systems student at UW Foster and Product Manager Intern at Whitespace Solutions, working across strategy, finance, product and AI.";
 // Branded 1200×630 card (jp logo, name, photo) for WhatsApp, iMessage,
 // LinkedIn, Slack and X previews. New filename so apps don't reuse a cached image.
-const OG_IMAGE = `${SITE_URL}/images/og/jessica-share.jpg`;
+const OG_IMAGE = `${SITE_URL}/images/og/jessica-share-v2.jpg`;
 const OG_ALT = "Juwita Jessica Pangestu: Finance & Information Systems at UW Foster, with her jp logo and photo";
 
 const personLd = {
@@ -20,7 +20,7 @@ const personLd = {
     name: NAME,
     alternateName: "Jessica Pangestu",
     url: `${SITE_URL}/`,
-    image: `${SITE_URL}/images/og/jessica-share.jpg`,
+    image: `${SITE_URL}/images/og/jessica-share-v2.jpg`,
     email: "mailto:jessica.fiona2004@gmail.com",
     jobTitle: "Product Manager Intern",
     worksFor: { "@type": "Organization", name: "Whitespace Solutions" },
