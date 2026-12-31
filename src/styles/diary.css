@@ -426,3 +426,8 @@ em{font-style:italic;color:var(--wine)}
 
 /* No rule under the "01 Work experience / 02 Leadership / 03 Projects" labels. */
 .label{border-bottom:0;padding-bottom:0}
+
+/* Section titles "A little about me" and "Work experiences & projects" in
+   Poppins SemiBold, matching the name. */
+.about > .h2,.xp > .h2{font-family:"Poppins","DM Sans",system-ui,sans-serif;font-weight:600;letter-spacing:-.025em;font-size:clamp(32px,4vw,56px);line-height:1.1}
+.about > .h2 em,.xp > .h2 em{font-style:normal}
