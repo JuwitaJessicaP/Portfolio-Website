@@ -18,6 +18,10 @@ export type BigTile = {
   tags: string;
   role: string;
   logo?: string;
+  /** Tile background; varied so neighbouring tiles don't all look the same. */
+  tone?: "cream" | "wine" | "tan";
+  /** Color of the blob that blooms in on hover. */
+  accent?: "indigo" | "eggplant";
   /** The little mock cards shown on the tile (and repeated in the case study). */
   art: ReactNode;
   study: CaseStudy;
@@ -48,6 +52,7 @@ export const WORK: Tile[] = [
     kind: "big",
     key: "ws",
     pos: "w1",
+    accent: "indigo",
     org: "Whitespace Solutions",
     tags: "product, ai",
     role: "Product Manager Intern · 2026",
@@ -76,6 +81,8 @@ export const WORK: Tile[] = [
     kind: "big",
     key: "bl",
     pos: "w2",
+    accent: "indigo",
+    tone: "wine",
     org: "Bay Laurel Catering",
     tags: "hospitality, operations",
     role: "Student Assistant · 2025 – present",
@@ -100,6 +107,8 @@ export const WORK: Tile[] = [
     kind: "big",
     key: "le",
     pos: "w3",
+    accent: "eggplant",
+    tone: "tan",
     org: "Lemon8",
     tags: "content, social media",
     role: "Content Creator · 2023",
@@ -126,6 +135,8 @@ export const WORK: Tile[] = [
     kind: "big",
     key: "ho",
     pos: "w4",
+    accent: "indigo",
+    tone: "wine",
     org: "Gajahmada Graha Hotel",
     tags: "accounting, data",
     role: "Accounting Data Coordinator Intern · 2023",
@@ -158,6 +169,7 @@ export const WORK: Tile[] = [
     kind: "big",
     key: "og",
     pos: "w5",
+    accent: "eggplant",
     org: "Ogura Cake Business",
     tags: "founder, small business",
     role: "Founder · 2022",
@@ -188,6 +200,8 @@ export const LEADERSHIP: Tile[] = [
     kind: "big",
     key: "pr",
     pos: "b4",
+    accent: "indigo",
+    tone: "wine",
     org: "Bellevue College Indonesian Club",
     tags: "leadership, events",
     role: "President · 2024–2025",
@@ -210,6 +224,8 @@ export const LEADERSHIP: Tile[] = [
     kind: "big",
     key: "tr",
     pos: "b5",
+    accent: "eggplant",
+    tone: "tan",
     org: "Business Leadership Community",
     tags: "finance, budgeting",
     role: "Treasurer · 2024–2025",

@@ -98,7 +98,7 @@ const SmallTileView = ({ tile }: { tile: SmallTile }) => {
 
 const BigTileView = ({ tile, onOpen }: { tile: BigTile; onOpen: (key: string, opener: HTMLElement) => void }) => (
   <button
-    className={`tile big ${tile.pos}`}
+    className={`tile big ${tile.pos} tone-${tile.tone ?? "cream"} accent-${tile.accent ?? "indigo"}`}
     type="button"
     aria-haspopup="dialog"
     aria-controls={`case-${tile.key}`}

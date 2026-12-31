@@ -463,3 +463,45 @@ em{font-style:normal}
    stays on top so nothing blocks clicks on the copy or button. */
 .cluster .f svg{transform-origin:50% 50%;pointer-events:none}
 .cluster .f svg use{pointer-events:visiblePainted;cursor:pointer}
+
+/* ---------- Experience tiles: a bit smaller, and varied colors ---------- */
+@media (min-width:760px){
+  .bento{grid-auto-rows:calc(var(--cell) * .76)}
+  .tile-label{font-size:clamp(18px,2.4cqi,26px)}
+}
+/* burgundy tiles */
+.big.tone-wine{background:var(--wine);color:var(--cream)}
+.big.tone-wine .tile-label b{color:var(--cream)}
+.big.tone-wine .tile-label i{color:#E9D6C8}
+.big.tone-wine .tile-role{color:#F1DCCB}
+.big.tone-wine .mock.dark{background:var(--cream-2);color:var(--wine)}
+.big.tone-wine .logo-chip{box-shadow:0 0 0 1px rgba(255,252,239,.25)}
+.big.tone-wine:hover .go{background:var(--cream);color:var(--wine)}
+/* light tan tiles */
+.big.tone-tan{background:var(--tan)}
+.big.tone-tan .mock.tan{background:var(--cream-2)}
+.big.tone-tan .tile-label i{color:#5E3F47}
+
+/* ---------- Hover bloom on experience tiles ----------
+   A soft blob in midnight indigo or eggplant grows in behind the mock cards
+   (top-right, clear of the title at the bottom) while the tile is hovered or
+   keyboard-focused. */
+.big{isolation:isolate}
+.big.accent-indigo{--bloom:#1E2452}
+.big.accent-eggplant{--bloom:#4A1E45}
+.big::before{
+  content:"";position:absolute;z-index:0;pointer-events:none;
+  right:-10%;top:-20%;height:88%;width:auto;aspect-ratio:1; /* ends ~68% down, above the title */
+  background:var(--bloom);
+  border-radius:42% 58% 63% 37% / 45% 40% 60% 55%;
+  transform:scale(0) rotate(-40deg);transform-origin:80% 20%;opacity:0;
+  transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .4s,border-radius 1.6s ease-in-out;
+}
+.big:hover::before,.big:focus-visible::before{
+  transform:scale(1) rotate(0deg);opacity:1;
+  border-radius:58% 42% 37% 63% / 55% 60% 40% 45%;
+}
+@media (prefers-reduced-motion:reduce){
+  .big::before{transition:opacity .2s}
+  .big:hover::before,.big:focus-visible::before{transform:none}
+}
