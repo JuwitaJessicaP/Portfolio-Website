@@ -49,9 +49,7 @@ export const Hero = () => (
       <a className="btn" href="#about">
         Get to know me
       </a>
-      <p className="status">
-        <i></i>Open to full-time roles in strategy, finance &amp; product · 2027
-      </p>
+      <p className="status">Open to full-time roles in strategy, finance &amp; product · 2027</p>
     </div>
 
     <a className="cue" href="#about" aria-label="Open my diary">

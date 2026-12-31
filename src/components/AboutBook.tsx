@@ -76,7 +76,6 @@ export const AboutBook = () => {
               className="face front cover"
               role="button"
               tabIndex={0}
-              aria-label="Open the book"
               onClick={openFromCover}
               onKeyDown={coverKey}
             >
@@ -93,7 +92,9 @@ export const AboutBook = () => {
             </div>
             <div className="face back page left photo-page" onClick={back}>
               <img
-                src="/images/diary/jessica-hillside.jpg"
+                src="/images/diary/jessica-hillside.webp"
+                srcSet="/images/diary/jessica-hillside-320.webp 320w, /images/diary/jessica-hillside-400.webp 400w, /images/diary/jessica-hillside.webp 560w"
+                sizes="(max-width: 759px) 82vw, 360px"
                 alt="Juwita Jessica Pangestu smiling on a grassy hillside under a blue sky"
                 width={560}
                 height={596}
@@ -142,12 +143,12 @@ export const AboutBook = () => {
           <div className="base page right study" onClick={forward}>
             <div style={{ margin: "auto 0", display: "flex", flexDirection: "column", alignItems: "center" }}>
               <Icon id="i-cap" />
-              <p className="big">
+              <p className="study-title">
                 Finance &amp; Information Systems
                 <br />
                 <em>UW Foster School of Business</em>
               </p>
-              <p className="small">
+              <p className="study-note">
                 Most excited by work that blends analytical insight, technology, and thoughtful design.
               </p>
               <Flower id="fB" className="tulip" />

@@ -51,7 +51,7 @@ export const WORK: Tile[] = [
     org: "Whitespace Solutions",
     tags: "product, ai",
     role: "Product Manager Intern · 2026",
-    logo: "/images/diary/logo-whitespace.png",
+    logo: "/images/diary/logo-whitespace.webp",
     art: (
       <>
         <span className="mock a">
@@ -79,7 +79,7 @@ export const WORK: Tile[] = [
     org: "Bay Laurel Catering",
     tags: "hospitality, operations",
     role: "Student Assistant · 2025 – present",
-    logo: "/images/diary/logo-bay-laurel.png",
+    logo: "/images/diary/logo-bay-laurel.webp",
     art: (
       <>
         <span className="mock a">
@@ -103,7 +103,7 @@ export const WORK: Tile[] = [
     org: "Lemon8",
     tags: "content, social media",
     role: "Content Creator · 2023",
-    logo: "/images/diary/logo-lemon8.png",
+    logo: "/images/diary/logo-lemon8.webp",
     art: (
       <>
         <span className="mock a">
@@ -129,7 +129,7 @@ export const WORK: Tile[] = [
     org: "Gajahmada Graha Hotel",
     tags: "accounting, data",
     role: "Accounting Data Coordinator Intern · 2023",
-    logo: "/images/diary/logo-gajahmada.png",
+    logo: "/images/diary/logo-gajahmada.webp",
     art: (
       <>
         <span className="mock a">
@@ -161,7 +161,7 @@ export const WORK: Tile[] = [
     org: "Ogura Cake Business",
     tags: "founder, small business",
     role: "Founder · 2022",
-    logo: "/images/diary/logo-ogura.png",
+    logo: "/images/diary/logo-ogura.webp",
     art: (
       <>
         <span className="mock a">

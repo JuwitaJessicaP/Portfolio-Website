@@ -5,7 +5,10 @@ const NAME = "Juwita Jessica Pangestu";
 const TITLE = `${NAME} | Finance & Information Systems @ UW Foster`;
 const DESCRIPTION =
   "Juwita Jessica Pangestu is a Finance & Information Systems student at UW Foster and Product Manager Intern at Whitespace Solutions, working across strategy, finance, product and AI.";
-const OG_IMAGE = `${SITE_URL}/images/jessica-og.jpg`;
+// Branded 1200×630 card (jp logo, name, photo) for WhatsApp, iMessage,
+// LinkedIn, Slack and X previews. New filename so apps don't reuse a cached image.
+const OG_IMAGE = `${SITE_URL}/images/og/jessica-share.jpg`;
+const OG_ALT = "Juwita Jessica Pangestu: Finance & Information Systems at UW Foster, with her jp logo and photo";
 
 const personLd = {
   "@context": "https://schema.org",
@@ -17,7 +20,7 @@ const personLd = {
     name: NAME,
     alternateName: "Jessica Pangestu",
     url: `${SITE_URL}/`,
-    image: `${SITE_URL}/images/diary/jessica-hillside.jpg`,
+    image: `${SITE_URL}/images/og/jessica-share.jpg`,
     email: "mailto:jessica.fiona2004@gmail.com",
     jobTitle: "Product Manager Intern",
     worksFor: { "@type": "Organization", name: "Whitespace Solutions" },
@@ -50,7 +53,11 @@ export const HomeSeo = () => (
     <meta property="og:title" content={TITLE} />
     <meta property="og:description" content={DESCRIPTION} />
     <meta property="og:image" content={OG_IMAGE} />
-    <meta property="og:image:alt" content={NAME} />
+    <meta property="og:image:secure_url" content={OG_IMAGE} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={OG_ALT} />
     <meta property="profile:first_name" content="Juwita Jessica" />
     <meta property="profile:last_name" content="Pangestu" />
 
@@ -58,6 +65,7 @@ export const HomeSeo = () => (
     <meta name="twitter:title" content={TITLE} />
     <meta name="twitter:description" content={DESCRIPTION} />
     <meta name="twitter:image" content={OG_IMAGE} />
+    <meta name="twitter:image:alt" content={OG_ALT} />
 
     <script type="application/ld+json">{JSON.stringify(personLd)}</script>
   </Helmet>

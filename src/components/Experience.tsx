@@ -72,7 +72,8 @@ const SmallTileView = ({ tile }: { tile: SmallTile }) => {
       className={`tile small ${tile.pos} ${tile.tone}${tile.tall ? " tall" : ""}${popping ? " popping" : ""}`}
       tabIndex={0}
       role="button"
-      aria-label="Decoration — click for a little surprise"
+      // The accessible name must include any visible text (WCAG 2.5.3).
+      aria-label={tile.hint ? `${tile.hint} — click for a little surprise` : "Decoration — click for a little surprise"}
       onPointerEnter={onPointer}
       onClick={onPointer}
       onKeyDown={(e) => {

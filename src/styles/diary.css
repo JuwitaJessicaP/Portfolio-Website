@@ -168,8 +168,8 @@ em{font-style:italic;color:var(--wine)}
 .into li svg{width:2.8cqi;flex:none}
 .study{display:flex;flex-direction:column;align-items:center;text-align:center}
 .study .ic{width:4.6cqi;height:4.6cqi;color:var(--wine);margin-bottom:1.4cqi}
-.study .big{font-family:var(--serif);font-size:2.5cqi;line-height:1.25;margin:0 0 1cqi}
-.study .small{font-size:1.7cqi;line-height:1.5;margin:0 0 2.2cqi;max-width:30ch;color:var(--muted)}
+.study .study-title{font-family:var(--serif);font-size:2.5cqi;line-height:1.25;margin:0 0 1cqi}
+.study .study-note{font-size:1.7cqi;line-height:1.5;margin:0 0 2.2cqi;max-width:30ch;color:var(--muted)}
 .study .tulip{width:6.4cqi}
 .study a.to-contact{font-family:var(--hand);font-size:1.6cqi;margin-top:1.6cqi;color:var(--wine)}
 .book-bird{position:absolute;width:62px;top:-44px;left:calc(50% + 30px);z-index:70;transform-origin:50% 100%;animation:hop 3.8s ease-in-out infinite;transition:left .9s cubic-bezier(.6,.05,.25,1)}
@@ -188,12 +188,12 @@ em{font-style:italic;color:var(--wine)}
   .photo-page img{width:82%}
   .photo-page .caption{font-size:15px;margin-top:12px}
   .about-page h3{font-size:30px;margin-bottom:16px}
-  .about-page p,.into li,.study .small{font-size:16px}
+  .about-page p,.into li,.study .study-note{font-size:16px}
   .about-page .doodle{width:44px;margin-top:16px}
   .p-head{font-size:24px;margin-bottom:14px}
   .into{gap:10px}.into li{padding:9px 14px;gap:10px}.into li svg{width:22px}
   .study .ic{width:36px;height:36px}
-  .study .big{font-size:20px}
+  .study .study-title{font-size:20px}
   .study .tulip{width:48px}
   .study a.to-contact{font-size:15px;margin-top:12px}
   .book-bird{left:auto!important;right:18px;top:-38px;width:52px}
@@ -272,7 +272,7 @@ em{font-style:italic;color:var(--wine)}
 .lead .b5{grid-column:1/4;grid-row:3/5}.lead .s7{grid-column:4;grid-row:3}.lead .s8{grid-column:4;grid-row:4}
 .tile-label{position:absolute;left:5.5cqi;bottom:4.6cqi;font-size:max(18px,3.3cqi);line-height:1.2;z-index:3;max-width:80%}
 .tile-label b{font-weight:500;color:var(--ink)}
-.tile-label i{font-style:normal;color:var(--muted);opacity:.75}
+.tile-label i{font-style:normal;color:var(--muted)}
 .tile-top{position:absolute;left:5.5cqi;top:4.4cqi;display:flex;align-items:center;gap:14px;z-index:3;max-width:calc(100% - 11cqi - 60px)}
 .tile-top .tile-role{position:static;max-width:none}
 .logo-chip{width:50px;height:50px;border-radius:14px;flex:none;box-shadow:0 0 0 1px rgba(102,0,31,.1)}
@@ -400,4 +400,14 @@ em{font-style:italic;color:var(--wine)}
   .invite .env-flap{transform:rotateX(180deg);z-index:1}
   .invite .seal{opacity:0}
   .tr-cat .walker{left:40%}
+}
+
+/* ================= additions for the React port (not in the original) ================= */
+/* Bigger invisible tap areas for small text links, so touch targets reach at
+   least 44px without moving anything visually. */
+.links a::before,.proj-link::before,.to-contact::before{content:"";position:absolute;inset:-12px -6px}
+.to-contact{position:relative}
+@media (max-width:759px){
+  /* the tile job titles were 10.5px on phones; 12px is the readable floor */
+  .tile-role{font-size:12px}
 }
