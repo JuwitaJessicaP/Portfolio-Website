@@ -156,7 +156,7 @@ page=f'''<!doctype html>
 # ---- files for search engines, link previews and the server ----
 W=lambda n,t:(R/'site'/n).write_text(t)
 today=datetime.date.today()
-W('robots.txt',f'User-agent: *\nAllow: /\n\nSitemap: {URL}sitemap.xml\n')
+W('robots.txt',f'User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=no\nAllow: /\n\nSitemap: {URL}sitemap.xml\n')
 W('sitemap.xml',f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n  <url><loc>{URL}</loc><lastmod>{today}</lastmod>'+''.join(f'\n    <image:image><image:loc>{URL}img/{n}.webp</image:loc></image:image>' for n in ('sf-tall-1840','brick-1280','snow-950','cafe-950','hill-2560','bench-1120'))+f'\n  </url>\n</urlset>\n')
 W('site.webmanifest',json.dumps({'name':'Juwita Jessica Pangestu','short_name':'Jessica','icons':[{'src':f'/icons/icon-{n}.png?v=2','sizes':f'{n}x{n}','type':'image/png'} for n in (192,512)],'theme_color':'#9e4b30','background_color':'#ffffff','start_url':'/','display':'browser'},indent=2)+'\n')
 PLACE={'Lemon8':'Malang, Indonesia','Gajahmada Graha Hotel':'Malang, Indonesia','Ogura Cake Business':'Malang, Indonesia','University of Washington':'Seattle, WA','Bellevue College Indonesian Club':'Bellevue, WA','Business Leadership Community':'Bellevue, WA'}
