@@ -18,6 +18,10 @@ Header always set Content-Security-Policy "default-src 'self'; script-src 'self'
 <FilesMatch "\.(webp|jpg|png|ico|svg|mp4|woff2)$">
 Header set Cache-Control "public, max-age=2592000"
 </FilesMatch>
+# The cutout layers only make sense on top of the full photo, so search engines skip them
+<FilesMatch "-front-[0-9]+\.webp$">
+Header set X-Robots-Tag "noindex"
+</FilesMatch>
 <FilesMatch "\.(html|css|js|txt|xml|webmanifest)$">
 Header set Cache-Control "no-cache"
 </FilesMatch>
