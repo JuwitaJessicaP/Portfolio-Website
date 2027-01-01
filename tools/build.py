@@ -224,6 +224,7 @@ W('404.html',"""<!doctype html>
 <link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/style.css"></head>
 <body class="lost"><main><h1 class="title"><span>Not here</span></h1><p>This page doesn’t exist, or it has moved.</p><p><a href="/">Go to Jessica’s home page</a></p></main></body></html>
 """)
+W('index.md',(R/'site/llms.txt').read_text())  # same text, sent when an AI tool asks for Markdown
 sha=base64.b64encode(hashlib.sha256(INLINE.encode()).digest()).decode()
 W('.htaccess',f"""ErrorDocument 404 /404.html
 Options -Indexes
@@ -232,8 +233,13 @@ RewriteEngine On
 RewriteCond %{{HTTPS}} off [OR]
 RewriteCond %{{HTTP_HOST}} ^www\\. [NC]
 RewriteRule ^(.*)$ {URL}$1 [R=301,L]
+# AI tools that ask for Markdown get the plain text version of the page
+RewriteCond %{{HTTP_ACCEPT}} text/markdown [NC]
+RewriteRule ^(index\\.html)?$ index.md [L]
 AddType image/webp .webp
 AddType application/manifest+json .webmanifest
+AddType text/markdown .md
+AddCharset utf-8 .md
 AddDefaultCharset utf-8
 <IfModule mod_headers.c>
 Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
@@ -249,7 +255,16 @@ Header set Cache-Control "public, max-age=2592000"
 <FilesMatch "-front-[0-9]+\\.webp$">
 Header set X-Robots-Tag "noindex"
 </FilesMatch>
-<FilesMatch "\\.(html|css|js|txt|xml|webmanifest)$">
+# Tells AI tools where the plain text versions are
+<FilesMatch "^index\\.html$">
+Header set Link '</llms.txt>; rel="alternate"; type="text/plain", </index.md>; rel="alternate"; type="text/markdown"'
+Header merge Vary Accept
+</FilesMatch>
+<FilesMatch "^index\\.md$">
+Header set Link '<{URL}>; rel="canonical"'
+Header merge Vary Accept
+</FilesMatch>
+<FilesMatch "\\.(html|css|js|txt|md|xml|webmanifest)$">
 Header set Cache-Control "no-cache"
 </FilesMatch>
 </IfModule>
